@@ -54,6 +54,7 @@ addEventListener('message',event=>{
   }
   if(event.data?.type==='amazon:select-animal'&&['macaw','jaguar','frog','morpho'].includes(event.data.animal))focus(event.data.animal);
 });
+if(window.parent!==window)window.parent.postMessage({type:'amazon:scene-ready'},location.origin);
 addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;cancelAnimationFrame(frame);world?.dispose();renderer?.dispose();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});
 addEventListener('error',event=>{if(event.error||event.filename?.includes('biodiversity'))fallback();});

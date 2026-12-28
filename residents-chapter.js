@@ -2,7 +2,7 @@ document.querySelectorAll('a[href="habitat.html"]').forEach(link=>link.setAttrib
 const chapter=document.getElementById('rainforest-residents'),frame=chapter?.querySelector('iframe');
 if(chapter&&frame){
   frame.removeAttribute('data-src');
-  let loaded=false,inView=false;
+  let loaded=false,inView=false,sceneReady=false;
   const habitatMarkup=`<!doctype html><html lang="zh-CN"><head>
     <base href="${new URL('./',location.href).href}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -38,16 +38,18 @@ if(chapter&&frame){
   function focusAnimal(animal){
     if(!allowedAnimals.has(animal))return;
     pendingAnimal=animal;load();
-    if(frame.contentDocument?.readyState==='complete'){
-      frame.contentWindow.postMessage({type:'amazon:select-animal',animal},location.origin);pendingAnimal=null;
-    }
+    if(sceneReady){frame.contentWindow.postMessage({type:'amazon:select-animal',animal},location.origin);pendingAnimal=null;}
     quickLinks.querySelectorAll('button[data-animal]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.animal===animal)));
     history.replaceState(null,'',`?animal=${encodeURIComponent(animal)}#rainforest-residents`);
   }
   quickLinks.addEventListener('click',event=>{const button=event.target.closest('button[data-animal]');if(button)focusAnimal(button.dataset.animal);});
   chapter.addEventListener('amazon:focus-animal',event=>focusAnimal(event.detail?.animal));
   function load(){if(loaded)return;loaded=true;frame.srcdoc=habitatMarkup;}
-  frame.addEventListener('load',()=>{visibility();if(pendingAnimal){frame.contentWindow?.postMessage({type:'amazon:select-animal',animal:pendingAnimal},location.origin);pendingAnimal=null;}});
+  window.addEventListener('message',event=>{
+    if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='amazon:scene-ready')return;
+    sceneReady=true;visibility();
+    if(pendingAnimal){frame.contentWindow.postMessage({type:'amazon:select-animal',animal:pendingAnimal},location.origin);pendingAnimal=null;}
+  });
   new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView)load();visibility();},{threshold:0}).observe(chapter);
   document.addEventListener('visibilitychange',visibility);
   for(const link of chapter.querySelectorAll('a[href^="#"]'))link.addEventListener('click',event=>{
