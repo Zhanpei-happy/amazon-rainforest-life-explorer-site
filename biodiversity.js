@@ -53,6 +53,7 @@ addEventListener('message',event=>{
     return;
   }
   if(event.data?.type==='amazon:select-animal'&&['macaw','jaguar','frog','morpho'].includes(event.data.animal))focus(event.data.animal);
+  if(event.data?.type==='amazon:set-camera-view'&&['roots','overview'].includes(event.data.view))focus(event.data.view);
 });
 if(window.parent!==window){window.amazonSelectAnimal=focus;window.parent.postMessage({type:'amazon:scene-ready'},'*');}
 addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;cancelAnimationFrame(frame);world?.dispose();renderer?.dispose();});
