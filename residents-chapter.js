@@ -53,11 +53,18 @@ if(chapter&&frame){
     const sceneDocument=frame.contentDocument;
     if(sceneDocument&&!sceneDocument.documentElement.dataset.cameraControlsBound){
       sceneDocument.documentElement.dataset.cameraControlsBound='true';
+      sceneDocument.addEventListener('pointerdown',pointerEvent=>{
+        const control=pointerEvent.target.closest?.('#terrain-view,#overview');
+        if(!control)return;
+        control.dataset.cameraPointerStarted='true';
+        frame.contentWindow?.amazonSelectAnimal?.(control.id==='terrain-view'?'roots':'overview');
+      },true);
       sceneDocument.addEventListener('click',clickEvent=>{
         const control=clickEvent.target.closest?.('#terrain-view,#overview');
         if(!control)return;
         clickEvent.preventDefault();
         clickEvent.stopImmediatePropagation();
+        if(control.dataset.cameraPointerStarted){delete control.dataset.cameraPointerStarted;return;}
         frame.contentWindow?.amazonSelectAnimal?.(control.id==='terrain-view'?'roots':'overview');
       },true);
     }
