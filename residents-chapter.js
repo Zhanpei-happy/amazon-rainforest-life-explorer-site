@@ -24,7 +24,7 @@ if(chapter&&frame){
       const showSceneFallback=()=>{document.body.classList.add('is-fallback');const message=document.querySelector('#scene-status');if(message){message.hidden=false;message.textContent='三维场景暂不可用，已切换参考画面。';}};
       addEventListener('error',showSceneFallback);addEventListener('unhandledrejection',showSceneFallback);
     </script>
-    <script type="module" src="biodiversity.js?v=83"></script><script src="integrated-mobile.js?v=46" defer></script>
+    <script type="module" src="biodiversity.js?v=84"></script><script src="integrated-mobile.js?v=46" defer></script>
   </body></html>`;
   const quickLinks=document.createElement('nav');
   quickLinks.className='resident-quick-links';quickLinks.setAttribute('aria-label','选择动物并在当前场景中观察');
@@ -34,25 +34,20 @@ if(chapter&&frame){
   const allowedAnimals=new Set(['macaw','jaguar','frog','morpho']);
   if(!allowedAnimals.has(pendingAnimal))pendingAnimal=null;
   if(pendingAnimal)quickLinks.querySelectorAll('button[data-animal]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.animal===pendingAnimal)));
-  function visibility(){if(loaded)frame.contentWindow?.postMessage({type:'amazon:chapter-visibility',visible:inView&&!document.hidden},location.origin);}
+  function visibility(){if(loaded)frame.contentWindow?.postMessage({type:'amazon:chapter-visibility',visible:inView&&!document.hidden},'*');}
   function focusAnimal(animal){
     if(!allowedAnimals.has(animal))return;
     pendingAnimal=animal;load();
-    if(sceneReady&&typeof frame.contentWindow.amazonSelectAnimal==='function'){
-      frame.contentWindow.amazonSelectAnimal(animal);pendingAnimal=null;
-    }
+    if(sceneReady){frame.contentWindow.postMessage({type:'amazon:select-animal',animal},'*');pendingAnimal=null;}
     quickLinks.querySelectorAll('button[data-animal]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.animal===animal)));
-    history.replaceState(null,'',`?animal=${encodeURIComponent(animal)}#rainforest-residents`);
   }
   quickLinks.addEventListener('click',event=>{const button=event.target.closest('button[data-animal]');if(button)focusAnimal(button.dataset.animal);});
   chapter.addEventListener('amazon:focus-animal',event=>focusAnimal(event.detail?.animal));
   function load(){if(loaded)return;loaded=true;frame.srcdoc=habitatMarkup;}
   window.addEventListener('message',event=>{
-    if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='amazon:scene-ready')return;
+    if(event.source!==frame.contentWindow||event.data?.type!=='amazon:scene-ready')return;
     sceneReady=true;visibility();
-    if(pendingAnimal&&typeof frame.contentWindow.amazonSelectAnimal==='function'){
-      frame.contentWindow.amazonSelectAnimal(pendingAnimal);pendingAnimal=null;
-    }
+    if(pendingAnimal){frame.contentWindow.postMessage({type:'amazon:select-animal',animal:pendingAnimal},'*');pendingAnimal=null;}
   });
   new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView)load();visibility();},{threshold:0}).observe(chapter);
   document.addEventListener('visibilitychange',visibility);

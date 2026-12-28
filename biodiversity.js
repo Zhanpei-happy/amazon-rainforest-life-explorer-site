@@ -46,7 +46,7 @@ canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercan
 canvas.addEventListener('keydown',e=>{if(failed)return;let handled=true;switch(e.key){case'ArrowLeft':moveCamera(-30,0);break;case'ArrowRight':moveCamera(30,0);break;case'ArrowUp':moveCamera(0,-20);break;case'ArrowDown':moveCamera(0,20);break;case'+':case'=':zoom(.9);break;case'-':zoom(1.1);break;case'Escape':focus('overview');break;default:handled=false}if(handled)e.preventDefault();});
 addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){cancelAnimationFrame(frame);frame=0;}else wake();});motion.addEventListener('change',()=>{last=0;if(motion.matches)copyTarget();wake();});
 addEventListener('message',event=>{
-  if(event.origin!==location.origin||event.source!==window.parent||window.parent===window)return;
+  if(event.source!==window.parent||window.parent===window)return;
   if(event.data?.type==='amazon:chapter-visibility'){
     suspended=!event.data.visible;last=0;
     if(suspended){cancelAnimationFrame(frame);frame=0;}else wake();
@@ -54,7 +54,7 @@ addEventListener('message',event=>{
   }
   if(event.data?.type==='amazon:select-animal'&&['macaw','jaguar','frog','morpho'].includes(event.data.animal))focus(event.data.animal);
 });
-if(window.parent!==window){window.amazonSelectAnimal=focus;window.parent.postMessage({type:'amazon:scene-ready'},location.origin);}
+if(window.parent!==window){window.amazonSelectAnimal=focus;window.parent.postMessage({type:'amazon:scene-ready'},'*');}
 addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;cancelAnimationFrame(frame);world?.dispose();renderer?.dispose();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});
 addEventListener('error',event=>{if(event.error||event.filename?.includes('biodiversity'))fallback();});
