@@ -31,10 +31,34 @@
     max-width:min(100vw,177.7778dvh);
     margin-inline:auto;
     background:#000;
+    container-type:inline-size;
   }
   .mobile-site .site-nav{
     left:50%;
     width:min(100vw,177.7778dvh);
     transform:translateX(-50%);
   }
+  .mobile-site .site-nav .brand{font-size:clamp(12px,1.9cqw,14px)}
+  .mobile-site .landscape-fullscreen,.mobile-site .menu-toggle{font-size:clamp(13px,2cqw,15px);min-height:44px}
+  .mobile-site .site-nav #site-menu a{font-size:clamp(13px,2cqw,15px);min-height:44px}
+  .mobile-site .hero h1{font-size:clamp(40px,6.2cqw,50px)}
+  .mobile-site .hero-copy p,.mobile-site .river-stats-detail,.mobile-site .intro.satellite-intro p,
+  .mobile-site .carbon-chapter p,.mobile-site .chapter p,.mobile-site .field-head p,
+  .mobile-site .species-intro p,.mobile-site .spec-body p,.mobile-site .ending p{
+    font-size:clamp(14px,2.25cqw,17px);line-height:1.55
+  }
+  .mobile-site .river-stats-head h2{font-size:clamp(27px,4.1cqw,34px)}
+  .mobile-site .river-data-value{font-size:clamp(32px,5.1cqw,40px)}
+  .mobile-site .river-data-card h3,.mobile-site .river-explore{font-size:clamp(13px,2cqw,15px)}
+  .mobile-site .intro.satellite-intro h2,.mobile-site .intro.satellite-intro .community-copy h2,
+  .mobile-site .carbon-chapter h2,.mobile-site .chapter h2{font-size:clamp(29px,4.5cqw,36px)}
+  .mobile-site .field-head h2,.mobile-site .species h2,.mobile-site .ending h2{font-size:clamp(34px,5.2cqw,42px)}
+  .mobile-habitat{container-type:inline-size}
+  .mobile-habitat header .return,.mobile-habitat header button{font-size:clamp(13px,2cqw,15px);min-height:44px}
+  .mobile-habitat .species-info h1{font-size:clamp(23px,3.6cqw,30px);line-height:1.25}
+  .mobile-habitat .species-info .description{font-size:clamp(14px,2.2cqw,16px);line-height:1.5}
+  .mobile-habitat .species-info .source{font-size:clamp(13px,1.9cqw,14px);min-height:44px}
+  .mobile-habitat .species-buttons button{min-height:44px;padding:7px 5px;font-size:clamp(12px,1.9cqw,14px);line-height:1.25}
+  .mobile-habitat .species-buttons .swatch{width:10px;height:10px;flex:none}
+  .mobile-habitat .interaction-hint{font-size:clamp(11px,1.7cqw,13px);line-height:1.45}
 }
