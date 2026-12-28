@@ -1,0 +1,7 @@
+/* Native, continuous scrolling between opaque chapters. */
+.hero.before-data{height:120vh;background:#0b1a12}
+.hero.before-data .hero-pin{opacity:1}
+.river-stat-section.has-river-turn{margin-top:0;z-index:2;background:#0b1a12}
+.has-river-turn .river-stats-stage{background:#0b1a12;opacity:1;mask-image:none}
+[data-layout="satellite-only"] .intro-copy,[data-layout="satellite-only"] .satellite-top,[data-layout="satellite-only"] .satellite-bottom{visibility:var(--satellite-copy-visibility,visible)}
+@media(prefers-reduced-motion:reduce){.hero.before-data{height:100vh}}

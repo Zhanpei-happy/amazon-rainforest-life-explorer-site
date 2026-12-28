@@ -1,0 +1,15 @@
+.residents-chapter{height:100svh;min-height:320px;box-sizing:border-box;padding-top:56px;display:grid;grid-template-rows:minmax(0,1fr)48px;background:#102d23;scroll-margin-top:0;overflow:hidden;position:relative}
+.residents-chapter iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#102d23}
+.residents-chapter-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 max(24px,env(safe-area-inset-left)) 0 max(24px,env(safe-area-inset-right));font:14px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;color:#c7dbb4;border-top:1px solid #89b27c38}
+.residents-chapter-footer a{color:#dce8c9;text-decoration:none;padding:10px 14px;border:1px solid #93ba8040;border-radius:30px;white-space:nowrap}
+.residents-chapter-footer span{color:#a9c398}
+.residents-chapter-footer a:focus-visible{outline:2px solid #d3ecaa;outline-offset:2px}
+.chapter-habitat .explorer{height:100svh;min-height:0}
+.chapter-habitat.embedded-habitat .mobile-habitat header{top:0;padding-top:8px}
+.chapter-habitat.embedded-habitat .mobile-habitat .model-status{top:52px}
+.chapter-habitat.embedded-habitat .mobile-habitat .macaw-status{top:72px}
+.chapter-habitat.embedded-habitat .mobile-habitat .morpho-status{top:92px}
+.chapter-habitat.embedded-habitat .mobile-habitat .frog-status{top:112px}
+.chapter-habitat.embedded-habitat .site-panel{margin-top:8px;max-height:calc(100dvh - 16px)}
+.chapter-habitat.embedded-habitat .site-panel .site-panel-body{max-height:calc(100dvh - 78px)}
+@media(max-width:600px){.residents-chapter-footer{padding-inline:14px;gap:6px}.residents-chapter-footer span{display:none}}

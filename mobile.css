@@ -1,0 +1,211 @@
+/* Phone layouts share the existing forest palette and continuous scroll. */
+.menu-toggle{display:none}
+@media(max-width:960px){
+  :root{--phone-gutter:clamp(20px,6vw,32px);--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+  html{scroll-padding-top:calc(70px + var(--safe-top));-webkit-text-size-adjust:100%}
+  body{max-width:100%;overflow-x:clip}
+  button,a{-webkit-tap-highlight-color:transparent}
+  .mobile-site .site-nav{padding:calc(10px + var(--safe-top)) var(--phone-gutter) 10px;min-height:64px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:linear-gradient(#06110df0,#06110dba,transparent)}
+  .site-nav .brand{font-size:14px;letter-spacing:.12em;min-height:44px;display:flex;align-items:center}
+  .has-mobile-nav .menu-toggle{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;min-width:76px;border:1px solid #92b58a55;border-radius:24px;background:#0f281dbb;color:#e1efd4;font:inherit;font-size:14px}
+  .menu-toggle i{width:12px;height:12px;position:relative}
+  .menu-toggle i:before,.menu-toggle i:after{content:'';position:absolute;left:0;top:5px;width:12px;height:1px;background:currentColor;transition:transform .2s}
+  .menu-toggle i:after{transform:rotate(90deg)}
+  .menu-toggle[aria-expanded=true] i:after{transform:rotate(0)}
+  .mobile-site .site-nav #site-menu{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:12px;border:1px solid #8caf8040;border-radius:16px;background:#0a2018f5;backdrop-filter:blur(18px);max-height:calc(100svh - 100px);overflow:auto}
+  .has-mobile-nav .site-nav[data-open=false] #site-menu{display:none}
+  .site-nav #site-menu a{display:flex;align-items:center;padding:0 14px;min-height:48px;font-size:16px;letter-spacing:.06em;border-radius:9px}
+  .site-nav #site-menu a:active,.site-nav #site-menu a:hover{background:#9bc7801c;color:#d3f2b0}
+  .mobile-site .hero.before-data{height:120svh}
+  .hero-pin,.journey-sticky,.intro-pin{height:100svh}
+  .hero-copy{padding:0 var(--phone-gutter) calc(110px + var(--safe-bottom))}
+  .hero h1{font-size:clamp(44px,12vw,66px);line-height:1.16;letter-spacing:0;margin:20px 0}
+  .hero-copy .overline{font-size:12px;line-height:1.7;letter-spacing:.1em;max-width:270px}
+  .hero-copy p{font-size:16px;line-height:1.65;letter-spacing:.03em;margin:0;max-width:290px}
+  .river-caption{right:var(--phone-gutter);top:calc(110px + var(--safe-top));font-size:12px;letter-spacing:.08em}
+  .river-caption small{font-size:12px}
+  .hero-foot{left:var(--phone-gutter);right:var(--phone-gutter);bottom:calc(32px + var(--safe-bottom));font-size:14px;line-height:1.7;letter-spacing:.04em}
+  .hero-foot span:first-child,.hero-foot span:last-child{display:none}
+  .river-stat-section{height:330svh}
+  .river-stats-stage{height:100svh}
+  .river-stats-head{top:calc(88px + var(--safe-top));left:var(--phone-gutter);right:var(--phone-gutter)}
+  .river-stats-head>span{font-size:12px;line-height:1.6;letter-spacing:.12em}
+  .river-stats-head h2{font-size:clamp(28px,7.8vw,38px);margin-top:12px;line-height:1.35}
+  .river-stats-intro{display:none}
+  .river-stats-map{top:29%;height:25%;bottom:auto;left:0;right:0}
+  .river-data-grid{position:absolute;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));left:var(--phone-gutter);right:var(--phone-gutter);top:55%;gap:12px;z-index:2}
+  .river-data-card{position:relative;left:auto;top:auto;width:auto;max-width:none;min-width:0}
+  .river-data-card p{display:none}
+  .river-data-value{font-size:clamp(30px,8.5vw,40px)}
+  .river-data-value span{display:block;font-size:14px;line-height:1.3;margin:5px 0 0}
+  .river-data-0 .river-data-value span{display:inline;margin-left:1px}
+  .river-data-card h3{font-size:14px;line-height:1.5;margin:12px 0 0}
+  .river-data-link h3{display:block;margin-right:0}
+  .river-explore{display:flex;min-height:44px;padding:0;font-size:14px;width:max-content;max-width:100%;margin-top:1px}
+  .river-stats-detail{display:block;left:var(--phone-gutter);right:var(--phone-gutter);top:78%;font-size:16px;line-height:1.6}
+  .river-stats-foot{left:var(--phone-gutter);right:var(--phone-gutter);bottom:calc(20px + var(--safe-bottom))}
+  .river-stats-foot>span{display:none}
+  .river-stats-foot small{font-size:12px;line-height:1.5;max-width:none}
+  .river-stats-foot a{display:inline-flex;align-items:center;min-height:44px;margin:0 0 0 8px;font-size:14px}
+  .satellite-top{top:calc(94px + var(--safe-top));left:var(--phone-gutter);right:var(--phone-gutter);gap:12px}
+  .satellite-top .kicker,.satellite-location,.satellite-location small{font-size:12px;line-height:1.5;letter-spacing:.03em}
+  .intro-copy{left:var(--phone-gutter);right:var(--phone-gutter);bottom:24%}
+  .intro.satellite-intro h2,.intro.satellite-intro .community-copy h2{font-size:clamp(24px,7vw,32px);line-height:1.5;letter-spacing:0;margin:0 0 20px}
+  .intro.satellite-intro p{font-size:16px;line-height:1.75;max-width:100%}
+  .satellite-bottom{grid-template-columns:1fr;left:var(--phone-gutter);right:var(--phone-gutter);bottom:calc(28px + var(--safe-bottom));gap:12px;font-size:14px;letter-spacing:.02em}
+  .satellite-bottom small{font-size:12px;line-height:1.5;max-width:100%}
+  .satellite-scroll{font-size:14px;line-height:1.5}
+  .carbon-journey{height:440svh}
+  .carbon-stage:after{background:linear-gradient(0deg,#031009f5,#031009b8 32%,transparent 66%),linear-gradient(180deg,#0310099c,transparent 36%)}
+  .carbon-scene-label{top:calc(92px + var(--safe-top));left:var(--phone-gutter);font-size:12px;letter-spacing:.08em}
+  .carbon-instruction{top:calc(118px + var(--safe-top));left:var(--phone-gutter);font-size:14px;letter-spacing:.02em}
+  .carbon-controls{top:calc(155px + var(--safe-top));left:var(--phone-gutter);right:var(--phone-gutter);gap:12px}
+  .carbon-heartbeat{font-size:16px}
+  .carbon-heartbeat small{font-size:10px;letter-spacing:.04em;max-width:78px}
+  .carbon-sound{font-size:14px;min-height:44px;padding:10px 12px;letter-spacing:0}
+  .carbon-chapters{left:var(--phone-gutter);bottom:calc(120px + var(--safe-bottom));width:calc(100% - var(--phone-gutter)*2);height:auto}
+  .carbon-chapter{width:100%}
+  .carbon-chapter h2{font-size:clamp(34px,10vw,44px);line-height:1.2;margin-bottom:16px}
+  .carbon-chapter p{font-size:16px;line-height:1.65;max-width:100%}
+  .carbon-cause{font-size:12px;line-height:1.6;letter-spacing:.04em;margin-bottom:12px}
+  .carbon-mechanism{font-size:12px;line-height:1.6;margin-top:12px;letter-spacing:0}
+  .carbon-hud{right:var(--phone-gutter);bottom:calc(32px + var(--safe-bottom));width:112px;font-size:12px;letter-spacing:.03em}
+  .carbon-disclaimer{left:var(--phone-gutter);bottom:calc(32px + var(--safe-bottom));font-size:12px;line-height:1.55;letter-spacing:0;max-width:52%}
+  .journey{height:520svh}
+  .journey-copy{left:var(--phone-gutter);bottom:calc(100px + var(--safe-bottom));width:calc(100% - var(--phone-gutter)*2);height:auto}
+  .journey-stage{font-size:14px;letter-spacing:.12em}
+  .chapter h2{font-size:clamp(34px,10vw,44px);line-height:1.25;margin:18px 0}
+  .chapter p{font-size:16px;line-height:1.75;max-width:100%}
+  .chapter small{display:block;font-size:12px;line-height:1.6;max-width:100%}
+  .journey-track{left:var(--phone-gutter);bottom:calc(46px + var(--safe-bottom));width:55%}
+  .journey-index{right:var(--phone-gutter);bottom:calc(40px + var(--safe-bottom));font-size:14px}
+  .root-status{top:calc(102px + var(--safe-top));right:var(--phone-gutter);font-size:14px;letter-spacing:.03em}
+  .root-status small{font-size:12px}
+  .field-head,.species-intro{display:block}
+  .field-notes,.species{padding:76px var(--phone-gutter)}
+  .field-head h2,.species h2{font-size:44px;line-height:1.2;margin:20px 0}
+  .field-head p,.species-intro p{font-size:16px;line-height:1.75;max-width:100%}
+  .kicker{font-size:12px;line-height:1.6;letter-spacing:.1em}
+  .photo-strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;margin-top:30px;padding-bottom:16px}
+  .photo-strip figure,.photo-strip figure:first-child{grid-column:auto;scroll-snap-align:start;min-width:0}
+  .photo-img,.photo-strip figure:first-child .photo-img{height:310px}
+  .photo-strip figcaption{font-size:14px;line-height:1.5;padding:16px 0}
+  .photo-strip small,.photo-attribution,.spec-caption{font-size:12px;line-height:1.8}
+  .photo-attribution a{display:inline-flex;align-items:center;min-height:44px;margin:0;font-size:14px}
+  .specimen{margin-top:32px;min-height:0;grid-template-columns:1fr}
+  .spec-visual{min-height:0;aspect-ratio:4/3}
+  .spec-body{padding:28px 24px 32px;min-width:0}
+  .spec-body .sno{font-size:12px;line-height:1.7;letter-spacing:.1em}
+  .spec-body h3{font-size:34px;line-height:1.2;margin:22px 0}
+  .spec-body p{font-size:16px;line-height:1.75;margin:0}
+  .spec-body a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+  .buttons{margin-top:20px}
+  .buttons button{width:48px;height:48px}
+  .ending{min-height:75svh;padding:76px var(--phone-gutter)}
+  .ending .overline{font-size:12px;line-height:1.8;letter-spacing:.08em}
+  .ending h2{font-size:clamp(34px,10vw,44px);line-height:1.4}
+  .ending p{font-size:16px;line-height:1.75}
+  .sources{padding:56px var(--phone-gutter);font-size:14px;line-height:1.85;overflow-wrap:anywhere}
+  .sources a{font-size:14px;margin-right:8px}
+  footer{padding:20px var(--phone-gutter) calc(20px + var(--safe-bottom));font-size:14px;line-height:1.7;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  footer a{display:inline-flex;align-items:center;min-height:44px}
+  /* The animal remains above the reading area; the scene still fills the screen. */
+  .mobile-habitat{height:100svh;overflow:hidden;overscroll-behavior:none}
+  .mobile-habitat .explorer{height:100svh;min-height:0}
+  .mobile-habitat header{padding:calc(10px + var(--safe-top)) 20px 10px;gap:10px;background:linear-gradient(#09231be0,transparent)}
+  .mobile-habitat header .brand{display:none}
+  .mobile-habitat header .return{min-height:44px;display:flex;align-items:center;font-size:14px;padding:0}
+  .mobile-habitat header button{min-height:44px;font-size:14px;padding:10px 16px}
+  .mobile-habitat .species-info{left:20px;bottom:calc(144px + var(--safe-bottom));width:calc(100% - 40px);max-width:none;margin:0}
+  .mobile-habitat .eyebrow{display:none}
+  .mobile-habitat h1{font-size:30px;line-height:1.25;margin:0 0 8px;letter-spacing:.02em}
+  .mobile-habitat .latin{font-size:14px;line-height:1.45;letter-spacing:.04em;margin:0 0 8px}
+  .mobile-habitat .description{font-size:16px;line-height:1.55;margin:0 0 4px;text-wrap:pretty}
+  .mobile-habitat .source{font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+  .mobile-habitat .residents{left:20px;right:20px;bottom:calc(30px + var(--safe-bottom));width:auto}
+  .mobile-habitat .residents>p{font-size:14px;line-height:1.4;letter-spacing:.06em;margin:0 0 8px}
+  .mobile-habitat .species-buttons{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .mobile-habitat .species-buttons button{flex-direction:column;justify-content:center;font-size:14px;line-height:1.25;min-height:62px;white-space:normal;word-break:keep-all;padding:8px 2px;border-radius:14px;gap:6px}
+  .mobile-habitat .interaction-hint{left:20px;bottom:calc(8px + var(--safe-bottom));font-size:12px;line-height:1.4;letter-spacing:.01em}
+  .mobile-habitat .shade{background:linear-gradient(180deg,#0a21198c,transparent 20%,transparent 37%,#0a251fcc 66%,#0a251ff5)}
+  .mobile-habitat .model-status{top:calc(70px + var(--safe-top));left:20px;right:20px;font-size:14px;line-height:1.4}
+  .mobile-habitat .macaw-status{top:calc(94px + var(--safe-top))}
+  .mobile-habitat .morpho-status{top:calc(118px + var(--safe-top))}
+  .mobile-habitat .frog-status{top:calc(142px + var(--safe-top))}
+  .mobile-habitat .loading{max-width:calc(100% - 40px);font-size:16px}
+}
+@media(max-width:960px) and (max-height:740px){
+  .river-stats-head{top:calc(80px + var(--safe-top))}
+  .river-stats-head h2{font-size:28px;line-height:1.3}
+  .river-stats-map{top:31%;height:22%}
+  .river-stats-detail{top:76%;font-size:16px;line-height:1.5}
+  .river-stats-foot{bottom:calc(8px + var(--safe-bottom))}
+  .carbon-controls{top:calc(136px + var(--safe-top))}
+  .carbon-chapters{bottom:calc(104px + var(--safe-bottom))}
+  .carbon-chapter p{font-size:16px;line-height:1.55}
+  .carbon-chapter h2{font-size:34px;margin-bottom:12px}
+  .mobile-habitat h1{font-size:28px}
+  .mobile-habitat .species-info{bottom:calc(140px + var(--safe-bottom))}
+  .mobile-habitat .latin{margin-bottom:6px}
+}
+@media(max-width:960px) and (max-height:520px){
+  .mobile-site .hero-copy{padding-bottom:76px}
+  .mobile-site .hero h1{font-size:42px;margin:12px 0}
+  .mobile-site .river-stats-head{top:82px;width:44%;max-width:none;right:auto}
+  .mobile-site .river-stats-head h2{font-size:30px}
+  .mobile-site .river-stats-map{left:36%;top:15%;height:55%}
+  .mobile-site .river-data-grid{left:48%;right:20px;top:45%;gap:12px}
+  .mobile-site .river-data-value{font-size:36px}
+  .mobile-site .river-stats-detail{left:20px;top:61%;width:40%;right:auto;font-size:16px}
+  .mobile-site .river-stats-foot{left:20px;right:20px;bottom:8px}
+  .mobile-site .satellite-top{top:82px;left:20px;right:20px}
+  .mobile-site .intro-copy{left:20px;right:auto;width:58%;bottom:80px}
+  .mobile-site .intro.satellite-intro h2{font-size:30px;line-height:1.3;margin-bottom:12px}
+  .mobile-site .intro.satellite-intro p{font-size:16px;line-height:1.55}
+  .mobile-site .satellite-bottom{left:auto;right:20px;bottom:16px;width:35%;gap:8px}
+  .mobile-site .carbon-scene-label{top:84px;left:20px}
+  .mobile-site .carbon-instruction{display:none}
+  .mobile-site .carbon-controls{top:82px;left:auto;right:20px}
+  .mobile-site .carbon-chapters{left:20px;bottom:76px;width:55%}
+  .mobile-site .carbon-chapter h2{font-size:30px;margin-bottom:10px}
+  .mobile-site .carbon-chapter p{font-size:16px;line-height:1.5}
+  .mobile-site .carbon-cause{margin-bottom:8px}
+  .mobile-site .carbon-mechanism{margin-top:8px}
+  .mobile-site .carbon-disclaimer{left:20px;bottom:16px;max-width:55%}
+  .mobile-site .carbon-hud{right:20px;bottom:16px;width:150px}
+  .mobile-site .journey-copy{left:20px;bottom:70px;width:60%}
+  .mobile-site .chapter h2{font-size:32px;margin:12px 0}
+  .mobile-site .chapter p{line-height:1.55;margin:10px 0}
+  .mobile-site .root-status{right:20px;top:86px}
+  .hero-copy{padding-bottom:72px}
+  .hero h1{font-size:44px;margin:12px 0}
+  .hero-foot{bottom:20px}
+  .river-caption{display:none}
+  .mobile-habitat .explorer{height:100svh;min-height:0}
+  .mobile-habitat header{padding:8px 20px}
+  .mobile-habitat header .brand{display:none}
+  .mobile-habitat .species-info{left:20px;bottom:60px;width:38%;max-width:320px}
+  .mobile-habitat .eyebrow,.mobile-habitat .latin{display:none}
+  .mobile-habitat h1{font-size:24px;line-height:1.25;margin:0 0 8px}
+  .mobile-habitat .description{font-size:16px;line-height:1.5;margin:0}
+  .mobile-habitat .source{font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+  .mobile-habitat .residents{left:20px;right:20px;bottom:12px;width:auto}
+  .mobile-habitat .residents>p,.mobile-habitat .interaction-hint{display:none}
+  .mobile-habitat .species-buttons{display:flex;justify-content:flex-end;gap:8px}
+  .mobile-habitat .species-buttons button{font-size:14px;min-height:44px;padding:8px 12px;flex-direction:row;gap:6px;border-radius:24px}
+  .mobile-habitat .shade{background:linear-gradient(90deg,#0a251fe8,transparent 55%),linear-gradient(0deg,#0a251fe0,transparent 30%)}
+}
+@media(max-width:960px) and (max-height:640px) and (orientation:portrait){
+  .river-stats-credit{display:none}
+  .river-stats-foot small{text-align:right}
+  .river-stats-foot a{margin:0}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:960px){
+  .mobile-site .hero.before-data{height:100svh}
+  .river-stat-section{height:150svh}
+  .carbon-journey{height:290svh}
+  .journey{height:auto}
+  .journey-sticky{height:auto;padding:100px var(--phone-gutter) 64px}
+  .journey-copy{position:relative;left:auto;bottom:auto;width:100%;height:auto}
+  .mobile-site .chapter{position:relative;width:100%}
+}
