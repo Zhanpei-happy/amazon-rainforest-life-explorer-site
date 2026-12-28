@@ -21,3 +21,20 @@
 
 :root{--font-hei:"PingFang SC","Microsoft YaHei","Noto Sans SC","SimHei",Arial,sans-serif}body,h1,h2,h3,button,input,select,textarea,.spec-body h3,.landscape-guide h2{font-family:var(--font-hei)}.river-overview-wrap{position:relative}.chapter-alias{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;scroll-margin-top:-58px}
 @media(orientation:portrait){.landscape-guide,.portrait-guide{display:none!important}}
+
+/* Keep the phone's landscape viewport inside a true 16:9 frame. Any extra
+   screen width becomes a black letterbox gutter instead of stretching scenes. */
+@media(orientation:landscape) and (max-width:960px){
+  html{background:#000}
+  body.mobile-site.integrated-site{
+    width:min(100vw,177.7778dvh);
+    max-width:min(100vw,177.7778dvh);
+    margin-inline:auto;
+    background:#000;
+  }
+  .mobile-site .site-nav{
+    left:50%;
+    width:min(100vw,177.7778dvh);
+    transform:translateX(-50%);
+  }
+}
