@@ -8,7 +8,8 @@ if(chapter&&frame){
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>雨林居民 · 亚马逊生命探索</title>
     <link rel="stylesheet" href="biodiversity.css?v=46"><link rel="stylesheet" href="mobile.css?v=40">
-    <link rel="stylesheet" href="landscape-links.css?v=41"><link rel="stylesheet" href="integrated-landscape.css?v=46"><link rel="stylesheet" href="site-flow.css?v=46"><link rel="stylesheet" href="residents-chapter.css?v=54">
+    <link rel="stylesheet" href="landscape-links.css?v=41"><link rel="stylesheet" href="integrated-landscape.css?v=46"><link rel="stylesheet" href="site-flow.css?v=46"><link rel="stylesheet" href="residents-chapter.css?v=80">
+    <style>.mobile-habitat .residents{visibility:hidden!important}</style>
   </head><body class="mobile-habitat">
     <main class="explorer" aria-label="亚马逊雨林物种探索">
       <div class="fallback-art" aria-hidden="true"></div>
@@ -23,8 +24,12 @@ if(chapter&&frame){
       const showSceneFallback=()=>{document.body.classList.add('is-fallback');const message=document.querySelector('#scene-status');if(message){message.hidden=false;message.textContent='三维场景暂不可用，已切换参考画面。';}};
       addEventListener('error',showSceneFallback);addEventListener('unhandledrejection',showSceneFallback);
     </script>
-    <script type="module" src="biodiversity.js?v=79"></script><script src="integrated-mobile.js?v=46" defer></script>
+    <script type="module" src="biodiversity.js?v=80"></script><script src="integrated-mobile.js?v=46" defer></script>
   </body></html>`;
+  const quickLinks=document.createElement('nav');
+  quickLinks.className='resident-quick-links';quickLinks.setAttribute('aria-label','进入动物独立观察页');
+  quickLinks.innerHTML='<p>遇见雨林居民</p><div><a href="biodiversity.html?animal=macaw"><i class="macaw"></i>金刚鹦鹉</a><a href="biodiversity.html?animal=jaguar"><i class="jaguar"></i>美洲豹</a><a href="biodiversity.html?animal=frog"><i class="frog"></i>亚马逊乳蛙</a><a href="biodiversity.html?animal=morpho"><i class="morpho"></i>蓝闪蝶</a></div>';
+  chapter.append(quickLinks);
   function visibility(){if(loaded)frame.contentWindow?.postMessage({type:'amazon:chapter-visibility',visible:inView&&!document.hidden},location.origin);}
   function load(){if(loaded)return;loaded=true;frame.srcdoc=habitatMarkup;}
   frame.addEventListener('load',visibility);
