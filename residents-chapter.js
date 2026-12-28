@@ -46,7 +46,22 @@ if(chapter&&frame){
   function load(){if(loaded)return;loaded=true;frame.srcdoc=habitatMarkup;}
   window.addEventListener('message',event=>{
     if(event.source!==frame.contentWindow||event.data?.type!=='amazon:scene-ready')return;
-    sceneReady=true;visibility();
+    sceneReady=true;
+    // Keep the two camera controls reliable when this scene is embedded in the
+    // chapter. Handle them at the srcdoc document boundary so the parent page
+    // can route the command to the live scene instance directly.
+    const sceneDocument=frame.contentDocument;
+    if(sceneDocument&&!sceneDocument.documentElement.dataset.cameraControlsBound){
+      sceneDocument.documentElement.dataset.cameraControlsBound='true';
+      sceneDocument.addEventListener('click',clickEvent=>{
+        const control=clickEvent.target.closest?.('#terrain-view,#overview');
+        if(!control)return;
+        clickEvent.preventDefault();
+        clickEvent.stopImmediatePropagation();
+        frame.contentWindow?.amazonSelectAnimal?.(control.id==='terrain-view'?'roots':'overview');
+      },true);
+    }
+    visibility();
     if(pendingAnimal){frame.contentWindow.postMessage({type:'amazon:select-animal',animal:pendingAnimal},'*');pendingAnimal=null;}
   });
   new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView)load();visibility();},{threshold:0}).observe(chapter);
