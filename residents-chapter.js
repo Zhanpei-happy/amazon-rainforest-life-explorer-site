@@ -39,3 +39,17 @@ if(chapter&&frame){
     const target=document.querySelector(link.hash);if(!target)return;event.preventDefault();history.replaceState(null,'',link.hash);target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   });
 }
+
+const observatory=document.getElementById('animal-observatory');
+const observatoryFrame=observatory?.querySelector('iframe');
+if(observatory&&observatoryFrame){
+  const allowedAnimals=new Set(['macaw','jaguar','frog','morpho']);
+  function loadObservatory(){
+    if(observatoryFrame.src)return;
+    const animal=new URLSearchParams(location.search).get('animal');
+    const query=new URLSearchParams({chapter:'1'});
+    if(allowedAnimals.has(animal))query.set('animal',animal);
+    observatoryFrame.src=`biodiversity.html?${query}`;
+  }
+  new IntersectionObserver(entries=>{if(entries[0].isIntersecting)loadObservatory();},{rootMargin:'120px 0px'}).observe(observatory);
+}

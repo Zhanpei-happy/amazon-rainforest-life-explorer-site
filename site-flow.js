@@ -19,10 +19,15 @@
     panel.querySelector('button').focus({preventScroll:true});
     return true;
   }
-  function openHabitat() {
-    const chapter=document.getElementById('rainforest-residents');
+  function openHabitat(animal) {
+    const chapter=document.getElementById('animal-observatory');
     if(!chapter)return;
-    history.replaceState(null,'','#rainforest-residents');
+    const habitatFrame=chapter.querySelector('iframe');
+    const query=new URLSearchParams();query.set('chapter','1');
+    if(['macaw','jaguar','frog','morpho'].includes(animal))query.set('animal',animal);
+    const desired=`biodiversity.html?${query}`;
+    if(habitatFrame&&!habitatFrame.src.endsWith(desired))habitatFrame.src=desired;
+    history.replaceState(null,'',animal?`?animal=${encodeURIComponent(animal)}#animal-observatory`:'#animal-observatory');
     chapter.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   }
   function openReference(button) {
@@ -60,9 +65,10 @@
     const url = new URL(anchor.getAttribute('href'), location.href);
     if (url.origin !== location.origin) {event.preventDefault();openReference({textContent:anchor.textContent,dataset:{refTitle:anchor.textContent,refUrl:url.href},closest:()=>anchor.parentElement});return;}
     if (url.pathname.endsWith('/biodiversity.html') && document.body.classList.contains('integrated-site')) {
-      event.preventDefault();openHabitat();
+      event.preventDefault();openHabitat(url.searchParams.get('animal'));
     } else if (embedded && anchor.classList.contains('return')) {
       event.preventDefault();window.parent.postMessage({type:'amazon:close-habitat'}, location.origin);
     }
   });
+  if (location.hash === '#animal-observatory') openHabitat(new URLSearchParams(location.search).get('animal'));
 })();
