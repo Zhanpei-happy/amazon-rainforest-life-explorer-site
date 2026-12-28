@@ -4,7 +4,7 @@ if(chapter&&frame){
   frame.removeAttribute('data-src');
   let loaded=false,inView=false;
   const habitatMarkup=`<!doctype html><html lang="zh-CN"><head>
-    <base href="${location.origin}/">
+    <base href="${new URL('./',location.href).href}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>雨林居民 · 亚马逊生命探索</title>
     <link rel="stylesheet" href="biodiversity.css?v=46"><link rel="stylesheet" href="mobile.css?v=40">
@@ -14,9 +14,9 @@ if(chapter&&frame){
       <div class="fallback-art" aria-hidden="true"></div>
       <canvas id="habitat" tabindex="0" aria-label="三维雨林。选择动物进入独立观察页；在观察页拖动鼠标可连续360度环绕，滚轮缩放。"></canvas>
       <div class="shade" aria-hidden="true"></div>
-      <header><a class="return" href="${location.origin}/#river-exploration">返回沿河探索</a><span class="brand">AMAZON / 生命之境</span><button class="landscape-fullscreen" type="button">全屏体验</button><button id="terrain-view" type="button" aria-pressed="false">观察树根</button><button id="overview" type="button">回到全景</button></header>
+      <header><a class="return" href="${new URL('./#river-exploration',location.href).href}">返回沿河探索</a><span class="brand">AMAZON / 生命之境</span><button class="landscape-fullscreen" type="button">全屏体验</button><button id="terrain-view" type="button" aria-pressed="false">观察树根</button><button id="overview" type="button">回到全景</button></header>
       <section class="species-info" aria-live="polite" aria-atomic="true"><p class="eyebrow" id="category">走进物种多样性</p><h1 id="species-name">生命，在此交织。</h1><p class="latin" id="latin">AMAZON RAINFOREST</p><p class="description" id="description">穿过阔叶、棕榈与藤蔓，寻找雨林里的动物。选择一位居民，让镜头带你靠近。</p><button type="button" id="species-source" class="source reference-action" data-ref-url="https://www.worldwildlife.org/places/amazon/" data-ref-title="了解亚马逊">了解雨林生态</button></section>
-      <nav class="residents" aria-label="选择雨林动物"><p>遇见雨林居民</p><div class="species-buttons"><a class="animal-button" role="button" target="_top" href="/biodiversity?animal=macaw" data-animal="macaw"><i class="swatch macaw" aria-hidden="true"></i>金刚鹦鹉</a><a class="animal-button" role="button" target="_top" href="/biodiversity?animal=jaguar" data-animal="jaguar"><i class="swatch jaguar" aria-hidden="true"></i>美洲豹</a><a class="animal-button" role="button" target="_top" href="/biodiversity?animal=frog" data-animal="frog"><i class="swatch frog" aria-hidden="true"></i>亚马逊<wbr>乳蛙</a><a class="animal-button" role="button" target="_top" href="/biodiversity?animal=morpho" data-animal="morpho"><i class="swatch morpho" aria-hidden="true"></i>蓝闪蝶</a></div></nav>
+      <nav class="residents" aria-label="选择雨林动物"><p>遇见雨林居民</p><div class="species-buttons"><a class="animal-button" role="button" target="_top" href="biodiversity.html?animal=macaw" data-animal="macaw"><i class="swatch macaw" aria-hidden="true"></i>金刚鹦鹉</a><a class="animal-button" role="button" target="_top" href="biodiversity.html?animal=jaguar" data-animal="jaguar"><i class="swatch jaguar" aria-hidden="true"></i>美洲豹</a><a class="animal-button" role="button" target="_top" href="biodiversity.html?animal=frog" data-animal="frog"><i class="swatch frog" aria-hidden="true"></i>亚马逊<wbr>乳蛙</a><a class="animal-button" role="button" target="_top" href="biodiversity.html?animal=morpho" data-animal="morpho"><i class="swatch morpho" aria-hidden="true"></i>蓝闪蝶</a></div></nav>
       <p class="interaction-hint" id="hint">选择动物进入独立观察页 · 鼠标拖动360°环绕 · 滚轮缩放</p><p class="loading" id="scene-status" role="status">正在走入雨林…</p><p class="model-status" id="model-status" role="status" hidden></p><p class="model-status macaw-status" id="macaw-status" role="status" hidden></p><p class="model-status morpho-status" id="morpho-status" role="status" hidden></p><p class="model-status frog-status" id="frog-status" role="status" hidden></p>
     </main>
     <script>
