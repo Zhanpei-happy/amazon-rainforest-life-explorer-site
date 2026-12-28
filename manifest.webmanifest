@@ -1,0 +1,11 @@
+{
+  "name": "亚马逊 · 森林的呼吸 · 沿河探索",
+  "short_name": "沿河探索",
+  "start_url": "./#top",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#071b16",
+  "theme_color": "#080c09",
+  "lang": "zh-CN"
+}

@@ -111,11 +111,9 @@
   waterGesture.addEventListener('keydown',event=>{const keys={ArrowUp:.08,ArrowRight:.08,ArrowDown:-.08,ArrowLeft:-.08};if(event.key in keys){event.preventDefault();event.stopPropagation();setWater(state.water+keys[event.key]);}else if(event.key==='Home'||event.key==='End'){event.preventDefault();setWater(event.key==='Home'?0:1);}});
   root.addEventListener('keydown',event=>{if(dialog.open||event.target.closest('button,a,[role=slider]'))return;if(event.key==='ArrowRight')route(steps[Math.min(3,steps.indexOf(state.step)+1)]);if(event.key==='ArrowLeft')route(steps[Math.max(0,steps.indexOf(state.step)-1)]);});
   $('#fullscreen')?.addEventListener('click',async()=>{
-    try{if(document.fullscreenElement){await document.exitFullscreen();return;}if(app.requestFullscreen){await app.requestFullscreen();if(screen.orientation?.lock)try{await screen.orientation.lock('landscape');}catch{}}else announce('请旋转手机至横屏；当前浏览器不支持网页全屏。');}catch{announce('请旋转手机至横屏继续体验。');}
+    try{if(document.fullscreenElement){await document.exitFullscreen();return;}if(app.requestFullscreen){await app.requestFullscreen();if(screen.orientation?.lock)try{await screen.orientation.lock('landscape');}catch{}}}catch{}
   });
   document.addEventListener('fullscreenchange',()=>{if($('#fullscreen'))$('#fullscreen').textContent=document.fullscreenElement?'退出全屏':'横屏全屏';});
-  $('#portrait-continue')?.addEventListener('click',()=>{$('#portrait-guide')?.classList.add('dismissed');try{sessionStorage.setItem('river-portrait','continue');}catch{}});
-  try{if(sessionStorage.getItem('river-portrait'))$('#portrait-guide')?.classList.add('dismissed');}catch{}
   const fromHash=()=>{const hash=location.hash.slice(1);if(hash==='sources'){route('river',false);openInfo('sources');}else route(steps.includes(hash)?hash:hash==='forest-data'?'plants':'river',false);};
   if(!host){addEventListener('popstate',fromHash);addEventListener('hashchange',fromHash);}events.addEventListener('river:pause',()=>{stopAudio();gesture=null;});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAudio();gesture=null;}});addEventListener('pagehide',stopAudio);

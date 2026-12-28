@@ -2,11 +2,8 @@
   const initialHash=location.hash;let interacted=false;
   const markInteraction=()=>{interacted=true;};addEventListener('pointerdown',markInteraction,{once:true,passive:true});addEventListener('wheel',markInteraction,{once:true,passive:true});
   addEventListener('load',()=>{if(!initialHash||interacted||location.hash!==initialHash)return;let target;try{target=document.querySelector(initialHash);}catch{return;}if(target)requestAnimationFrame(()=>{if(!interacted)target.scrollIntoView({behavior:'instant'});});},{once:true});
-  const guide=document.createElement('div');guide.className='landscape-guide';guide.setAttribute('role','dialog');guide.setAttribute('aria-label','横屏体验提示');
-  guide.innerHTML='<span class="turn-phone" aria-hidden="true"></span><p>森林的呼吸 · AMAZONIA</p><h2>横过手机，<br>沿河进入森林。</h2><p>轻触植物，滑动水位。<br>继续向上滑动，探索森林与碳循环。</p><button type="button">继续竖屏浏览</button>';
-  document.body.append(guide);const dismiss=()=>{guide.classList.add('dismissed');try{sessionStorage.setItem('amazon-landscape-guide','dismissed');}catch{}};
-  try{if(sessionStorage.getItem('amazon-landscape-guide'))guide.classList.add('dismissed');}catch{}
-  guide.querySelector('button').addEventListener('click',dismiss);
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(standalone){try{const lock=screen.orientation?.lock?.('landscape');lock?.catch(()=>{});}catch{}}
   document.querySelectorAll('.landscape-fullscreen').forEach(button=>button.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();return;}if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();try{await screen.orientation?.lock('landscape');}catch{}}}catch{}}));
   document.addEventListener('fullscreenchange',()=>document.querySelectorAll('.landscape-fullscreen').forEach(b=>b.textContent=document.fullscreenElement?'退出全屏':'全屏体验'));
   const chapterLinks=[...document.querySelectorAll('.site-nav #site-menu a')];

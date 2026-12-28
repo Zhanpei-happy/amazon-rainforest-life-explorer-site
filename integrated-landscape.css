@@ -20,3 +20,4 @@
 :root{--landscape-gutter:max(clamp(20px,4vw,54px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}@media(orientation:landscape){.mobile-habitat .residents{bottom:max(15px,env(safe-area-inset-bottom,0px))}.integrated-site .carbon-disclaimer,.integrated-site .carbon-hud{bottom:max(15px,env(safe-area-inset-bottom,0px))}}
 
 :root{--font-hei:"PingFang SC","Microsoft YaHei","Noto Sans SC","SimHei",Arial,sans-serif}body,h1,h2,h3,button,input,select,textarea,.spec-body h3,.landscape-guide h2{font-family:var(--font-hei)}.river-overview-wrap{position:relative}.chapter-alias{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;scroll-margin-top:-58px}
+@media(orientation:portrait){.landscape-guide,.portrait-guide{display:none!important}}
