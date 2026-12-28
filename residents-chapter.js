@@ -5,7 +5,7 @@ if(chapter&&frame){
   let loaded=false,inView=false;
   const animals=new Set(['macaw','jaguar','frog','morpho']);
   window.addEventListener('message',event=>{
-    if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='amazon:open-animal'||!animals.has(event.data.animal))return;
+    if(event.source!==frame.contentWindow||event.data?.type!=='amazon:open-animal'||!animals.has(event.data.animal))return;
     window.location.assign(new URL(`biodiversity.html?animal=${encodeURIComponent(event.data.animal)}`,location.href));
   });
   const habitatMarkup=`<!doctype html><html lang="zh-CN"><head>
@@ -28,7 +28,7 @@ if(chapter&&frame){
       const showSceneFallback=()=>{document.body.classList.add('is-fallback');const message=document.querySelector('#scene-status');if(message){message.hidden=false;message.textContent='三维场景暂不可用，已切换参考画面。';}};
       addEventListener('error',showSceneFallback);addEventListener('unhandledrejection',showSceneFallback);
     </script>
-    <script type="module" src="biodiversity.js?v=76"></script><script src="integrated-mobile.js?v=46" defer></script>
+    <script type="module" src="biodiversity.js?v=77"></script><script src="integrated-mobile.js?v=46" defer></script>
   </body></html>`;
   function visibility(){if(loaded)frame.contentWindow?.postMessage({type:'amazon:chapter-visibility',visible:inView&&!document.hidden},location.origin);}
   function load(){if(loaded)return;loaded=true;frame.srcdoc=habitatMarkup;}

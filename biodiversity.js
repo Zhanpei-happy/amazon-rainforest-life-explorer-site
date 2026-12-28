@@ -39,7 +39,9 @@ buttons.forEach(b=>{
       // The integrated chapter is an iframe. Send the choice to the parent
       // instead of relying on target=_top navigation from a srcdoc document.
       event.preventDefault();
-      window.parent.postMessage({type:'amazon:open-animal',animal:b.dataset.animal},location.origin);
+      // srcdoc has an opaque origin ("null"), so a concrete target origin
+      // throws. The parent validates the exact iframe source and allowlisted ID.
+      window.parent.postMessage({type:'amazon:open-animal',animal:b.dataset.animal},'*');
       return;
     }
     focus(b.dataset.animal);
