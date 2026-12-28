@@ -1,6 +1,6 @@
 .residents-chapter{height:100svh;min-height:320px;box-sizing:border-box;padding-top:56px;display:grid;grid-template-rows:minmax(0,1fr) 48px;background:#102d23;scroll-margin-top:0;overflow:hidden;position:relative}
 .residents-chapter iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#102d23}
-.resident-quick-links{position:absolute;z-index:5;right:max(4vw,24px);bottom:62px;width:min(36rem,52%);color:#d3e3ba;font:14px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;text-shadow:0 1px 12px #09291c;pointer-events:auto}
+.resident-quick-links{position:absolute;z-index:5;top:auto;right:max(4vw,24px);bottom:62px;left:auto;display:block;height:auto;width:min(36rem,52%);color:#d3e3ba;font:14px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;text-shadow:0 1px 12px #09291c;pointer-events:auto}
 .resident-quick-links p{margin:0 0 8px 4px;letter-spacing:.12em}
 .resident-quick-links>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .resident-quick-links a,.resident-quick-links button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:8px 7px;border:1px solid #bdd69b45;border-radius:30px;background:#163d2bda;backdrop-filter:blur(12px);color:#e2efcf;text-decoration:none;white-space:nowrap;pointer-events:auto;font:inherit;cursor:pointer}
