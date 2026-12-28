@@ -3,11 +3,11 @@
 .resident-quick-links{position:absolute;z-index:5;right:max(4vw,24px);bottom:62px;width:min(36rem,52%);color:#d3e3ba;font:14px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;text-shadow:0 1px 12px #09291c;pointer-events:auto}
 .resident-quick-links p{margin:0 0 8px 4px;letter-spacing:.12em}
 .resident-quick-links>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.resident-quick-links a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:8px 7px;border:1px solid #bdd69b45;border-radius:30px;background:#163d2bda;backdrop-filter:blur(12px);color:#e2efcf;text-decoration:none;white-space:nowrap;pointer-events:auto}
-.resident-quick-links a:hover,.resident-quick-links a:focus-visible{background:#31563bbb;border-color:#c1dda77d;color:#f0f5dc}
+.resident-quick-links a,.resident-quick-links button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:8px 7px;border:1px solid #bdd69b45;border-radius:30px;background:#163d2bda;backdrop-filter:blur(12px);color:#e2efcf;text-decoration:none;white-space:nowrap;pointer-events:auto;font:inherit;cursor:pointer}
+.resident-quick-links a:hover,.resident-quick-links a:focus-visible,.resident-quick-links button:hover,.resident-quick-links button:focus-visible,.resident-quick-links button[aria-pressed=true]{background:#31563bbb;border-color:#c1dda77d;color:#f0f5dc}
 .resident-quick-links i{width:10px;height:10px;border-radius:50%;flex:none}
 .resident-quick-links .macaw{background:#d36d55}.resident-quick-links .jaguar{background:#c5ac66}.resident-quick-links .frog{background:#b3c493}.resident-quick-links .morpho{background:#57a0c0}
-.resident-quick-links a:focus-visible{outline:2px solid #bee59f;outline-offset:4px}
+.resident-quick-links a:focus-visible,.resident-quick-links button:focus-visible{outline:2px solid #bee59f;outline-offset:4px}
 .residents-chapter-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 max(24px,env(safe-area-inset-left)) 0 max(24px,env(safe-area-inset-right));font:14px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;color:#c7dbb4;border-top:1px solid #89b27c38}
 .residents-chapter-footer a{color:#dce8c9;text-decoration:none;padding:10px 14px;border:1px solid #93ba8040;border-radius:30px;white-space:nowrap}
 .residents-chapter-footer span{color:#a9c398}

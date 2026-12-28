@@ -22,13 +22,9 @@
   function openHabitat(animal) {
     const chapter=document.getElementById('rainforest-residents');
     if(!chapter)return;
-    const habitatFrame=chapter.querySelector('iframe');
-    const query=new URLSearchParams();query.set('chapter','1');
-    if(['macaw','jaguar','frog','morpho'].includes(animal))query.set('animal',animal);
-    const desired=`biodiversity.html?${query}`;
-    if(habitatFrame&&!habitatFrame.src.endsWith(desired))habitatFrame.src=desired;
     history.replaceState(null,'',animal?`?animal=${encodeURIComponent(animal)}#rainforest-residents`:'#rainforest-residents');
     chapter.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+    if(animal)chapter.dispatchEvent(new CustomEvent('amazon:focus-animal',{detail:{animal}}));
   }
   function openReference(button) {
     if (!begin('reference', '资料与观察')) return;
