@@ -34,10 +34,15 @@ function moveCamera(dx,dy){target.yaw-=dx*.005;target.pitch=clamp(target.pitch+d
 function zoom(ratio){target.distance=clamp(target.distance*ratio,2.2,world?.views.overview.distance??16);if(motion.matches)copyTarget();wake();}
 if(mobile){document.querySelector('#hint').textContent='单指环绕360°观察 · 双指缩放 · 选择动物';canvas.setAttribute('aria-label','三维雨林。点击下方动物按钮定位；单指拖动可连续环绕360度观察，双指捏合缩放，回到全景按钮恢复视角。');}
 buttons.forEach(b=>{
-  if(b.tagName==='A')return;
-  b.addEventListener('click',()=>{
-  if(window.parent!==window){window.parent.postMessage({type:'amazon:open-animal',animal:b.dataset.animal},'*');return;}
-  focus(b.dataset.animal);
+  b.addEventListener('click',event=>{
+    if(window.parent!==window){
+      // The integrated chapter is an iframe. Send the choice to the parent
+      // instead of relying on target=_top navigation from a srcdoc document.
+      event.preventDefault();
+      window.parent.postMessage({type:'amazon:open-animal',animal:b.dataset.animal},location.origin);
+      return;
+    }
+    focus(b.dataset.animal);
   });
 });reset.addEventListener('click',()=>focus('overview'));document.querySelector('#terrain-view').addEventListener('click',()=>focus('roots'));
 canvas.addEventListener('pointerdown',e=>{if(failed||e.button>0)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');if(pointers.size===1)drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false};else{if(drag)drag.moved=true;const p=[...pointers.values()];pinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}});
