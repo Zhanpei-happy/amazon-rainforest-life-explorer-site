@@ -8,7 +8,7 @@ if(chapter&&frame){
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>雨林居民 · 亚马逊生命探索</title>
     <link rel="stylesheet" href="biodiversity.css?v=46"><link rel="stylesheet" href="mobile.css?v=40">
-    <link rel="stylesheet" href="landscape-links.css?v=41"><link rel="stylesheet" href="integrated-landscape.css?v=58"><link rel="stylesheet" href="site-flow.css?v=46"><link rel="stylesheet" href="residents-chapter.css?v=81">
+    <link rel="stylesheet" href="landscape-links.css?v=41"><link rel="stylesheet" href="integrated-landscape.css?v=59"><link rel="stylesheet" href="site-flow.css?v=46"><link rel="stylesheet" href="residents-chapter.css?v=81">
     <style>.mobile-habitat .residents{visibility:hidden!important}.mobile-habitat #terrain-view,.mobile-habitat #overview{display:none!important}</style>
   </head><body class="mobile-habitat">
     <main class="explorer" aria-label="亚马逊雨林物种探索">

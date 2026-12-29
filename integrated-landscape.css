@@ -66,3 +66,31 @@
   .mobile-habitat .residents{width:min(56%,900px)}
   .mobile-habitat .species-buttons{gap:clamp(8px,1.2cqw,14px)}
 }
+
+/* Compact landscape framing: small black edge gutters and a larger scene area. */
+@media (orientation:landscape) and (max-width:960px){
+  html{background:#050806}
+  body.mobile-site.integrated-site{
+    width:calc(100vw - clamp(20px,3.2vw,36px));
+    max-width:none;
+    min-height:calc(100dvh - 12px);
+    margin:6px auto;
+    container-type:inline-size;
+    background:#08150f;
+  }
+  .mobile-site .site-nav{left:50%;width:100%;transform:translateX(-50%)}
+  .integrated-site .site-nav{min-height:48px;padding-top:2px;padding-bottom:2px;gap:8px}
+  .integrated-site .site-nav .brand{min-height:44px}
+  .river-exploration-chapter{padding-top:48px}
+  .residents-chapter{padding-top:48px;grid-template-rows:minmax(0,1fr) 42px}
+  .mobile-site .intro-copy{bottom:48px}
+  .mobile-site .intro.satellite-intro h2,.mobile-site .intro.satellite-intro .community-copy h2{font-size:clamp(22px,3.2cqw,28px);line-height:1.24;margin-bottom:9px}
+  .mobile-site .intro.satellite-intro p{font-size:clamp(12px,1.7cqw,14px);line-height:1.42}
+  .mobile-site .satellite-bottom{bottom:12px}
+  .mobile-habitat .species-info{width:clamp(220px,32%,380px);max-height:46%;top:20%}
+  .mobile-habitat .species-info h1{font-size:clamp(19px,2.8cqw,24px);line-height:1.2;margin-bottom:5px}
+  .mobile-habitat .species-info .description{font-size:clamp(12px,1.65cqw,14px);line-height:1.38}
+  .mobile-habitat .species-info .source{font-size:12px;min-height:40px}
+  .mobile-habitat .residents{width:min(52%,760px)}
+  .mobile-habitat .species-buttons button{font-size:clamp(11px,1.55cqw,13px);min-height:42px}
+}
